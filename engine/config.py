@@ -19,6 +19,7 @@ def _path(key: str, other: Any) -> Path:
 
 
 ABOUT = str(_MINE.get("about") or "")  # Who the person is and what they work on, added to Ember's instructions.
+PROFILE = next((p for p in (ROOT / "ember/BUSINESS.md", ROOT / "ember/CLAUDE.md") if p.exists()), ROOT / "ember/CLAUDE.md")  # What the skills know about the business.
 WORKSPACE = _path("workspace", ROOT / "workspace")  # The folder Claude Code works in.
 CLAUDE = str(_path("claude", shutil.which("claude") or Path.home() / ".local/bin/claude.exe"))
 LOCALDIVE_PYTHON = str(_path("localdive_python", Path(sys.executable).with_name("python.exe")))

@@ -28,7 +28,7 @@ const Step: FC<{ action: Action }> = ({ action }) => (
   </li>
 );
 
-const EXAMPLES = ["What can you do for me?", "What meetings do I have today?", "What videos do we have ready?", "Look at my screen and explain it"];
+const EXAMPLES = ["What can you do for my business?", "Make an invoice", "Help me answer a customer", "Plan this week's posts", "Look at my screen and explain it"];
 
 const note = (entry: Entry) => {
   if (entry.status === "queued") return "Waiting for the current job";

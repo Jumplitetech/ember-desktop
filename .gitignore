@@ -1,5 +1,7 @@
 # Private: this PC's settings, conversation, avatar picture, autonomy state
 ember.json
+ember/BUSINESS.md
+.venv/
 data/
 state/
 workspace/
