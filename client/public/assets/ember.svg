@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ember, a flame">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#d42a12"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4ce"/><stop offset="1" stop-color="#ffd24a"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0b1020"/>
+  <path fill="url(#a)" d="M136 24C144 66 200 92 200 152C200 198 168 232 128 232C88 232 56 198 56 154C56 124 72 104 86 84C90 100 96 108 106 112C102 78 112 48 136 24Z"/>
+  <path fill="url(#b)" d="M134 90C140 118 174 134 174 172C174 204 154 224 128 224C102 224 82 204 82 174C82 154 92 142 102 130C105 140 110 146 118 148C115 126 120 106 134 90Z"/>
+  <path fill="url(#c)" d="M130 150C134 166 152 174 152 194C152 211 142 221 128 221C114 221 104 211 104 195C104 178 120 168 130 150Z"/>
+</svg>

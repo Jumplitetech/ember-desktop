@@ -1,0 +1,11 @@
+# Private: this PC's settings, conversation, avatar picture, autonomy state
+ember.json
+data/
+state/
+workspace/
+__pycache__/
+*.pyc
+client/node_modules
+voices/
+speech.cpp/
+tests/out/
