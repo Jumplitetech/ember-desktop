@@ -45,8 +45,9 @@ export const Settings: FC<{ values: Values; busy: boolean }> = ({ values, busy }
         <input type="checkbox" className="h-4 w-4 accent-[#00d4ff]" checked={values.others} onChange={e => change({ others: e.target.checked })} />
         Use another speaker if mine freezes
       </label>
-      <Choice label="How Ember looks" value={values.look} options={[["fire", "Fire"], ["avatar", "My own picture"]]} onChange={v => change({ look: v })} />
-      {values.look === "avatar" && (
+      <Choice label="How Ember looks" value={values.look} options={[["fire", "Fire"], ["avatar", "Ember's avatar"], ["own", "My own picture"]]} onChange={v => change({ look: v })} />
+      {values.look === "avatar" && <p className="text-xs text-dim">The avatar is a character made with AI.</p>}
+      {values.look === "own" && (
         <>
           <Button className="w-full text-sm" onClick={() => change({ pick_avatar: true })}>{values.picture ? "Change the picture" : "Choose a picture"}</Button>
           <p className="text-xs text-dim">The picture stays on this PC. Use one you have the right to use.</p>

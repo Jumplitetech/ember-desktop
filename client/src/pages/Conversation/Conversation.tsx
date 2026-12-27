@@ -4,6 +4,7 @@ import { Added, Autonomy, Entry, Metadata, Question, SessionState, Settings as V
 import { Approval } from "./components/Approval/Approval";
 import { AutonomySwitch } from "./components/AutonomySwitch/AutonomySwitch";
 import { Avatar } from "./components/AudioVisualizer/Avatar";
+import { EmberFace } from "./components/AudioVisualizer/EmberFace";
 import { Flame, Mood } from "./components/AudioVisualizer/Flame";
 import { Hearth } from "./components/Hearth/Hearth";
 import { Settings } from "./components/Settings/Settings";
@@ -83,14 +84,15 @@ export const Conversation: FC = () => {
     : busy || state.stopping ? "working"
     : listening ? "listening"
     : "ready";
-  const picture = settings?.look === "avatar" ? settings.picture : ""; // Without a picture it stays the fire.
+  const look = settings?.look === "avatar" ? "avatar" : settings?.look === "own" && settings.picture ? "own" : "fire";
+  const picture = settings?.picture ?? ""; // Without a picture it stays the fire.
   const job = busy ? [...entries].reverse().find(e => e.who === "assistant" && e.status === "working") : undefined;
 
   return (
     <SocketContext.Provider value={{ socketStatus, sendMessage }}>
       <div className="flex h-screen flex-col">
         <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2">
-          <div className={`h-11 w-11 shrink-0 ${videos ? "" : "small-fire"}`}>{picture ? <Avatar picture={picture} mood={mood} voice={assistant} you={you} /> : <Flame mood={mood} voice={assistant} you={you} />}</div>
+          <div className={`h-11 w-11 shrink-0 ${videos ? "" : "small-fire"}`}>{look === "avatar" ? <EmberFace mood={mood} voice={assistant} you={you} /> : look === "own" ? <Avatar picture={picture} mood={mood} voice={assistant} you={you} /> : <Flame mood={mood} voice={assistant} you={you} />}</div>
           <div className="shrink-0">
             <h1 className="font-display text-lg leading-tight">Ember</h1>
             <p className="flex items-center gap-1.5 text-xs text-dim">
@@ -136,7 +138,7 @@ export const Conversation: FC = () => {
             </TextDisplay>
           )}
           {!videos && <Hearth
-            picture={picture} mood={mood} job={job} voice={assistant} you={you} talking={talking} connected={connected}
+            look={look} picture={picture} mood={mood} job={job} voice={assistant} you={you} talking={talking} connected={connected}
             toggle={() => sendMessage({ type: "control", action: talking ? "pause" : "start" })}
           />}
           {open && settings && (

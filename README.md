@@ -4,7 +4,7 @@
 
 Ember is a voice assistant for a Windows PC, made by JumpLite Tech. Talk to your PC, or type. Every request and reply stays visible, and Claude Code does the work.
 
-Ember shows itself as a fire that moves with its voice. You can use your own picture instead.
+Ember shows itself as a fire that moves with its voice. You can switch to Ember's avatar, or use your own picture.
 
 ## Use it
 1. Open Ember.
@@ -13,10 +13,15 @@ Ember shows itself as a fire that moves with its voice. You can use your own pic
 4. Say "stop", press Stop, or press Escape twice to end the work.
 5. Ctrl + Alt + K brings the window to the front.
 
-## The fire, or your own picture
+## The fire, the avatar, or your own picture
+Choose in **Settings**, **How Ember looks**.
 The fire is orange and moves with the voice while Ember speaks, blue at work, gold when it needs an answer, and low coals at rest. Press it to start or stop listening.
 
-To use a picture: **Settings**, **How Ember looks**, **My own picture**, **Choose a picture**. Ember keeps a square copy in `data/avatar.png` on your PC, which git ignores. A ring around it has the colour of what is going on and glows with the voice. The picture itself does not move. No avatar comes with this repository. Use a picture you have the right to use, and say so if it was made with AI.
+<img src="client/src/pages/Conversation/components/AudioVisualizer/ember.jpg" width="220" alt="Ember's avatar, a character made with AI">
+
+*Ember's avatar is a character made with AI.* **Ember's avatar** moves on your PC: the mouth follows the loudness and pitch of the voice, not the exact words, the eyes blink and look around, and it nods while you talk.
+
+To use a picture: **My own picture**, **Choose a picture**. Ember keeps a square copy in `data/avatar.png` on your PC, which git ignores. A ring around it has the colour of what is going on and glows with the voice. The picture itself does not move. Use a picture you have the right to use, and say so if it was made with AI.
 
 ## Set it up
 Made on one Windows 11 PC (GTX 1070 8 GB, 16 GB memory) and not yet tried on another. There is no installer yet. It needs:

@@ -5,6 +5,7 @@ export default defineConfig({
   base: "./",
   build: {
     modulePreload: false,
+    assetsInlineLimit: 200_000, // Ember's picture has to be inside the page: the graphics card refuses a local file.
     rollupOptions: { output: { format: "iife" } },
   },
   plugins: [

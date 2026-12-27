@@ -385,7 +385,7 @@ class App(QObject):
         if data.get("pick_avatar"):
             QTimer.singleShot(0, self._pick_avatar)
             return
-        if data.get("look") in {"fire", "avatar"}:
+        if data.get("look") in {"fire", "avatar", "own"}:
             self.settings.change(look=data["look"])
         if data.get("voice") in VOICES:
             self.settings.change(voice=data["voice"])
@@ -429,7 +429,7 @@ class App(QObject):
         if not clean.save(str(self.picture)):
             self._meta(notice="The picture could not be saved.")
             return
-        self.settings.change(look="avatar")
+        self.settings.change(look="own")
         self._send_settings()
 
     def _paste(self) -> None:

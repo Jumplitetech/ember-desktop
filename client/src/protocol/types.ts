@@ -61,7 +61,7 @@ export type Settings = {
   speakers: string[];
   reply_voice: boolean;
   voice: string;
-  look: "fire" | "avatar";
+  look: "fire" | "avatar" | "own";
   picture: string;
   others: boolean;
   voices: [string, string][];
